@@ -1,0 +1,17 @@
+### Test d'Ajout de Reste Protégé
+
+POST http://localhost:3001/api/restes/ajouter
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzMTQ4NjcsImV4cCI6MTc2MzMxODQ2N30.xh0wA1DkHDcM0FX_iM7lN_-sqwMJy-B8VXeYoqEfocY
+Content-Type: application/json
+
+{
+    "aliment_id": "082d048a-6301-4f00-8d9a-70b16245a2cc", 
+    "quantite_disponible": 300,
+    "unite_mesure": "g",
+    "est_cuisiner": true
+}
+
+### Test de Lecture de l'Inventaire de Restes
+
+GET http://localhost:3001/api/restes/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzMTQ4NjcsImV4cCI6MTc2MzMxODQ2N30.xh0wA1DkHDcM0FX_iM7lN_-sqwMJy-B8VXeYoqEfocY

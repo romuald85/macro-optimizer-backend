@@ -1,0 +1,43 @@
+### Test d'Inscription d'un Nouvel Utilisateur
+
+POST http://localhost:3001/api/utilisateurs/inscription
+Content-Type: application/json
+
+{
+    "nom_utilisateur": "RomualdTest",
+    "email": "romuald.test@exemple.com",
+    "mot_de_passe": "MonMotDePasseTresSecret123",
+    "objectifs": {
+        "calories": 2500,
+        "proteines": 180,
+        "glucides": 250,
+        "lipides": 70
+    }
+}
+
+### Test de Tentative d'Inscription avec Email Existant (Doit échouer)
+
+POST http://localhost:3001/api/utilisateurs/inscription
+Content-Type: application/json
+
+{
+    "nom_utilisateur": "RomualdDoublon",
+    "email": "romuald.test@exemple.com",
+    "mot_de_passe": "AutreMotDePasse",
+    "objectifs": {
+        "calories": 2000,
+        "proteines": 150,
+        "glucides": 200,
+        "lipides": 50
+    }
+}
+
+### Test de Connexion d'un Utilisateur Existant
+
+POST http://localhost:3001/api/utilisateurs/connexion
+Content-Type: application/json
+
+{
+    "email": "romuald.test@exemple.com",
+    "mot_de_passe": "MonMotDePasseTresSecret123" 
+}
