@@ -41,3 +41,16 @@ Content-Type: application/json
     "email": "romuald.test@exemple.com",
     "mot_de_passe": "MonMotDePasseTresSecret123" 
 }
+
+### Test de Mise à Jour des Objectifs Utilisateur
+
+PUT http://localhost:3001/api/utilisateurs/objectifs
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzODY3ODgsImV4cCI6MTc2MzM5MDM4OH0.-DX4_5LKUlGEOnkxkGa14DOvnHHjzXVyoFzIyDhdHDA
+Content-Type: application/json
+
+{
+    "calories": 2200,
+    "proteines": 150,
+    "glucides": 200,
+    "lipides": 85
+}

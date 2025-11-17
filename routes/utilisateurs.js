@@ -3,6 +3,7 @@ const router = express.Router();
 const db = require('../db');
 const bcrypt = require('bcryptjs'); 
 const jwt = require('jsonwebtoken'); // Importation nécessaire pour les JWT
+const auth = require('../middleware/auth');
 
 // ------------------------------------------------------------------
 // POST /api/utilisateurs/inscription
@@ -116,5 +117,49 @@ router.post('/connexion', async (req, res) => {
     }
 });
 
+// ------------------------------------------------------------------
+// PUT /api/utilisateurs/objectifs
+// Modifier les objectifs de macros de l'utilisateur (Protégé par JWT)
+// ------------------------------------------------------------------
+router.put('/objectifs', auth, async (req, res) => {
+    // ID de l'utilisateur tiré du jeton JWT
+    const utilisateur_id = req.userData.userId; 
+    
+    // Données attendues
+    const { calories, proteines, glucides, lipides } = req.body;
+
+    if (!calories || !proteines || !glucides || !lipides) {
+        return res.status(400).json({ error: 'Tous les objectifs (calories, protéines, glucides, lipides) sont requis.' });
+    }
+
+    try {
+        const query = `
+            UPDATE utilisateurs 
+            SET objectif_calorique = $1, 
+                objectif_proteines = $2, 
+                objectif_glucides = $3, 
+                objectif_lipides = $4
+            WHERE id = $5
+            RETURNING id, objectif_calorique, objectif_proteines, objectif_glucides, objectif_lipides;
+        `;
+        const values = [calories, proteines, glucides, lipides, utilisateur_id];
+        
+        const result = await db.query(query, values);
+
+        if (result.rowCount === 0) {
+            // Ne devrait jamais arriver si le token est valide
+            return res.status(404).json({ error: 'Utilisateur non trouvé.' }); 
+        }
+
+        res.status(200).json({ 
+            message: 'Objectifs mis à jour avec succès.', 
+            nouveaux_objectifs: result.rows[0] 
+        });
+
+    } catch (err) {
+        console.error('Erreur lors de la mise à jour des objectifs :', err.stack);
+        res.status(500).json({ error: 'Erreur interne du serveur lors de la mise à jour des objectifs.' });
+    }
+});
 
 module.exports = router;

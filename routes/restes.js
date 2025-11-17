@@ -89,7 +89,72 @@ router.get('/', auth, async (req, res) => {
         res.status(500).json({ error: 'Erreur interne du serveur lors de la récupération des restes.' });
     }
 });
+
+// ------------------------------------------------------------------
+// DELETE /api/restes/:id
+// Supprimer un reste de l'inventaire (Protégé par JWT)
+// ------------------------------------------------------------------
+router.delete('/:id', auth, async (req, res) => {
+    const reste_id = req.params.id; // L'ID du reste à supprimer (de l'URL)
+    const utilisateur_id = req.userData.userId; 
+
+    try {
+        // Supprime le reste, mais seulement s'il appartient bien à l'utilisateur connecté
+        const query = 'DELETE FROM restes_utilisateur WHERE id = $1 AND utilisateur_id = $2 RETURNING id;';
+        const result = await db.query(query, [reste_id, utilisateur_id]);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: "Reste non trouvé ou n'appartient pas à cet utilisateur." });
+        }
+
+        res.status(200).json({ message: 'Reste supprimé avec succès.', id_supprime: reste_id });
+
+    } catch (err) {
+        console.error('Erreur lors de la suppression du reste :', err.stack);
+        res.status(500).json({ error: 'Erreur interne du serveur lors de la suppression.' });
+    }
+});
+
+// ------------------------------------------------------------------
+// PUT /api/restes/:id
+// Modifier un reste de l'inventaire (Protégé par JWT)
+// ------------------------------------------------------------------
+router.put('/:id', auth, async (req, res) => {
+    const reste_id = req.params.id;
+    const utilisateur_id = req.userData.userId;
+    
+    // On ne permet de modifier que la quantité et le statut 'est_cuisiner'
+    const { quantite_disponible, unite_mesure, est_cuisiner } = req.body; 
+
+    if (!quantite_disponible || !unite_mesure) {
+         return res.status(400).json({ error: 'La quantité et l\'unité sont requises pour la mise à jour.' });
+    }
+
+    try {
+        const query = `
+            UPDATE restes_utilisateur 
+            SET quantite_disponible = $1, 
+                unite_mesure = $2, 
+                est_cuisiner = $3,
+                date_ajout = NOW()
+            WHERE id = $4 AND utilisateur_id = $5
+            RETURNING *;
+        `;
+        const values = [quantite_disponible, unite_mesure, est_cuisiner || false, reste_id, utilisateur_id];
+        
+        const result = await db.query(query, values);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: "Reste non trouvé ou n'appartient pas à cet utilisateur." });
+        }
+
+        res.status(200).json({ message: 'Reste mis à jour avec succès.', reste: result.rows[0] });
+
+    } catch (err) {
+        console.error('Erreur lors de la mise à jour du reste :', err.stack);
+        res.status(500).json({ error: 'Erreur interne du serveur lors de la mise à jour.' });
+    }
+});
 // À implémenter :
-// router.delete('/:id', auth, async (req, res) => { /* Supprimer un reste */ });
 
 module.exports = router;

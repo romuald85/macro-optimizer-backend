@@ -1,12 +1,12 @@
 ### Test d'Ajout de Reste Protégé
 
 POST http://localhost:3001/api/restes/ajouter
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzMTQ4NjcsImV4cCI6MTc2MzMxODQ2N30.xh0wA1DkHDcM0FX_iM7lN_-sqwMJy-B8VXeYoqEfocY
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzODY3ODgsImV4cCI6MTc2MzM5MDM4OH0.-DX4_5LKUlGEOnkxkGa14DOvnHHjzXVyoFzIyDhdHDA
 Content-Type: application/json
 
 {
-    "aliment_id": "082d048a-6301-4f00-8d9a-70b16245a2cc", 
-    "quantite_disponible": 300,
+    "aliment_id": "e9cfb80f-e018-4ed0-99dc-62f80667e27a", 
+    "quantite_disponible": 80,
     "unite_mesure": "g",
     "est_cuisiner": true
 }
@@ -15,3 +15,21 @@ Content-Type: application/json
 
 GET http://localhost:3001/api/restes/
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzMTQ4NjcsImV4cCI6MTc2MzMxODQ2N30.xh0wA1DkHDcM0FX_iM7lN_-sqwMJy-B8VXeYoqEfocY
+
+
+### Test de Suppression de Reste
+
+DELETE http://localhost:3001/api/restes/3ad6a7cb-348d-4b00-98cc-5a1f04d1d013
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzODY3ODgsImV4cCI6MTc2MzM5MDM4OH0.-DX4_5LKUlGEOnkxkGa14DOvnHHjzXVyoFzIyDhdHDA
+
+### Test de Mise à Jour de Reste
+
+PUT http://localhost:3001/api/restes/3ad6a7cb-348d-4b00-98cc-5a1f04d1d013
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3MDM0NTI3Zi03OGZkLTRlNGUtOTI5YS0wYTQwMWViZDAzNGEiLCJ1c2VyRW1haWwiOiJyb211YWxkLnRlc3RAZXhlbXBsZS5jb20iLCJpYXQiOjE3NjMzODY3ODgsImV4cCI6MTc2MzM5MDM4OH0.-DX4_5LKUlGEOnkxkGa14DOvnHHjzXVyoFzIyDhdHDA
+Content-Type: application/json
+
+{
+    "quantite_disponible": 75, 
+    "unite_mesure": "g",
+    "est_cuisiner": true 
+}
